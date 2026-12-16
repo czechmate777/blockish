@@ -31,11 +31,13 @@ function draw() {
                 color = colorEmpty;
                 drawGridRect(i, j);
                 if (grid[j][i].fade != undefined) {
-                    const scale = (grid[j][i].fade + 1) / fades.length;
+                    const progress = (grid[j][i].fade + 1) / fades.length;
+                    const scale = Math.pow(progress, 2);
+                    const colorIdx = Math.min(grid[j][i].fade, fades.length - 1);
                     if ((style === 0 || style === 2) && colors[grid[j][i].color] != undefined) {
-                        color = colors[grid[j][i].color] + fades[grid[j][i].fade];
+                        color = colors[grid[j][i].color] + fades[colorIdx];
                     } else if (style !== 4) {
-                        color = colorFilled + fades[grid[j][i].fade];
+                        color = colorFilled + fades[colorIdx];
                     }
                     drawGridRect(i, j, scale);
                     grid[j][i].fade = --grid[j][i].fade < 0 ? undefined : grid[j][i].fade;

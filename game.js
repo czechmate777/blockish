@@ -46,7 +46,7 @@ function checkGridLines() {
     rows.forEach(row => {
         grid[row].forEach(c => {
             c.filled = false;
-            c.fade = fades.length - 1;
+            c.fade = 15;
         });
         scoreAdd(gridCount);
     });
@@ -54,7 +54,7 @@ function checkGridLines() {
         if (filled === true) {
             for (let row = 0; row < gridCount; row++) {
                 grid[row][index].filled = false;
-                grid[row][index].fade = fades.length - 1;
+                grid[row][index].fade = 15;
                 scoreAdd(1);
             }
         }
